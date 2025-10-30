@@ -1,0 +1,46 @@
+# Twitch Auto Recorder Configuration
+
+record:
+  # Base recording directory
+  dir: "recordings"
+  # Polling interval (seconds) when no user access token is provided
+  poll_interval_seconds: 30
+  
+  # Default quality for all streams
+  quality: "best"
+  
+  # Retry settings
+  retry_open: 5
+  retry_streams: 3
+  
+  # Post-processing options
+  remux_mp4: true
+  cleanup_ts: true
+  
+  # Global post-hook command (optional)
+  # Available placeholders: {in}, {out}, {login}, {title}, {ended_at}
+  post_hook: ""
+
+# Streamers to monitor
+streams:
+  - login: "asmongold"
+    quality: "720p"
+    dir: "recordings/asmongold"
+    remux_mp4: true
+    cleanup_ts: true
+    # Example: Upload to Google Drive using rclone
+    # post_hook: "rclone move '{out}' gdrive:vods/{login}/"
+    
+  - login: "pokimane"
+    quality: "1080p"
+    dir: "recordings/pokimane"
+    remux_mp4: true
+    cleanup_ts: true
+    
+  - login: "ninja"
+    quality: "best"
+    dir: "recordings/ninja"
+    remux_mp4: true
+    cleanup_ts: true
+    # Example: Discord webhook notification
+    # post_hook: "curl -X POST -H 'Content-Type: application/json' -d '{\"content\":\"🎬 {login} went live: {title}\"}' 'YOUR_DISCORD_WEBHOOK_URL'"

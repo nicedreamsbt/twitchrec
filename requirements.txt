@@ -1,0 +1,21 @@
+# Twitch Auto Recorder Dependencies
+
+# WebSocket client for EventSub
+websockets>=11.0.3
+
+# HTTP client for Twitch API
+aiohttp>=3.8.0
+
+# YAML configuration parsing
+PyYAML>=6.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# Optional: For enhanced logging and monitoring
+colorlog>=6.7.0
+
+# System dependencies (install via package manager):
+# - streamlink (for recording)
+# - ffmpeg (for remuxing)
+# - rclone (optional, for cloud uploads)
